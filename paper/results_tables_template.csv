@@ -1,0 +1,1 @@
+scenario,algorithm,map_name,replan_interval,ghost_count,n,captured_rate_mean,steps_survived_mean,steps_survived_std,score_mean,score_std,pellets_eaten_mean,ghost_decision_time_ms_mean,ghost_expansions_mean,ghost_path_len_mean,sim_wall_time_s_mean

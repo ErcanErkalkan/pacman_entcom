@@ -1,0 +1,90 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\journal{Entertainment Computing}
+
+% IMPORTANT: For double-anonymized review, remove author-identifying information
+% from the main manuscript and submit the title page as a separate file.
+
+\begin{document}
+
+\begin{frontmatter}
+\title{A Reproducible Benchmark for Ghost Pursuit AI in a Pac-Man-Like Grid Game: Comparative Analysis of Random, Greedy, BFS and A*}
+
+\begin{abstract}
+Real-time enemy pursuit behavior in arcade-style grid games requires balancing
+chase effectiveness and computational cost. This manuscript presents a reproducible
+benchmark built on a Pac-Man-like Python/Pygame environment to compare Random,
+Greedy, BFS, and A* ghost pursuit strategies under controlled conditions. The
+benchmark logs gameplay-oriented outcomes (survival duration, score, pellet count,
+capture rate) together with computational metrics (decision latency, node expansions,
+path statistics). Experiments analyze baseline performance and sensitivity to map
+complexity, replanning interval, and ghost count. The resulting framework provides a
+repeatable empirical testbed for entertainment computing research and practical design
+guidance for lightweight versus path-optimal enemy AI in grid-based games.
+\end{abstract}
+
+\begin{keyword}
+game AI \sep pathfinding \sep Pac-Man-like game \sep benchmark \sep reproducibility \sep entertainment computing
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+% TODO: Motivation, problem statement, contributions, paper organization
+Enemy pursuit is a core mechanism shaping challenge, pacing, and player experience
+in many arcade and grid-based games. In practice, developers must choose pursuit
+strategies that satisfy both gameplay needs and real-time execution budgets.
+
+\paragraph{Contributions.}
+\begin{itemize}
+    \item A reproducible Pac-Man-like benchmark environment for ghost pursuit AI.
+    \item Comparative evaluation of Random, Greedy, BFS, and A* pursuit strategies.
+    \item Dual-metric analysis of gameplay outcomes and computational decision cost.
+    \item Sensitivity studies over map complexity, replanning interval, and ghost count.
+\end{itemize}
+
+\section{Related Work}
+% TODO: cite game AI/pathfinding/benchmarking literature
+
+\section{System Design and Benchmark Framework}
+\subsection{Interactive Game Port}
+\subsection{Grid Representation and Maps}
+\subsection{Ghost Strategy Abstraction and Instrumentation}
+\subsection{Headless Benchmark Runner}
+
+\section{Experimental Methodology}
+\subsection{Research Questions}
+\subsection{Scenarios S1--S4}
+\subsection{Metrics}
+\subsection{Statistical Analysis}
+
+\section{Results}
+% TODO: Insert tables/figures generated from results/paper_benchmarks_summary.csv
+
+\section{Discussion}
+% TODO: Interpret trade-offs, developer implications, performance constraints
+
+\section{Threats to Validity}
+The current benchmark uses a simplified Pac-Man policy in headless simulations.
+This improves repeatability but limits ecological validity relative to human players.
+
+\section{Conclusion and Future Work}
+% TODO: extend to coordinated ghosts, mode switching, learned policies, human studies
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+
+\section*{Data availability}
+The source code, benchmark scripts, and experiment outputs will be made available
+in a public repository and archived with a persistent identifier upon publication.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

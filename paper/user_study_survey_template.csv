@@ -1,0 +1,4 @@
+participant_id,condition,round_idx,gaming_frequency,tension_1_7,fairness_1_7,enjoyment_1_7,predictability_1_7,frustration_1_7,ghost_responsiveness_1_7,open_comment
+P001,astar,1,medium,,,,,,,,
+P001,hybrid,2,medium,,,,,,,,
+P001,adaptive,3,medium,,,,,,,,
