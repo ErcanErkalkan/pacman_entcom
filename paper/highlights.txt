@@ -1,5 +1,0 @@
-A reproducible Pac-Man-like benchmark is provided for enemy pursuit AI studies.
-Hybrid and budget-aware adaptive-hybrid ghost pursuit controllers are introduced.
-Entertainment-oriented metrics (CPI/PTB) complement capture and survival outcomes.
-Procedural maps and multiple Pac-Man policies support generalization/sensitivity tests.
-Open scripts cover benchmarking, map generation, statistics, and plotting.

@@ -35,6 +35,7 @@ def main():
     ap.add_argument('--seed-range', default='0-29', help='Inclusive range or comma list, e.g., 0-29')
     ap.add_argument('--max-steps', type=int, default=2000)
     ap.add_argument('--prefix', default='entcom_final')
+    ap.add_argument('--with-timing-extras', action='store_true')
     args = ap.parse_args()
 
     RESULTS.mkdir(exist_ok=True)
@@ -65,6 +66,21 @@ def main():
         ('S6_fallbacks', [sys.executable, '-m', 'benchmark.stat_tests', str(runs_csv), '--metric', 'adaptive_fallbacks_total', '--group', 'decision_budget_ms', '--scenario', 'S6_budget_sensitivity']),
         ('S6_ptb_dense', [sys.executable, '-m', 'benchmark.stat_tests', str(runs_csv), '--metric', 'playability_threat_balance', '--group', 'decision_budget_ms', '--scenario', 'S6_budget_sensitivity', '--where', 'map_name=map_dense_28x31.txt']),
     ]
+    if args.with_timing_extras:
+        timings['timing_audit'] = run_cmd(
+            [sys.executable, '-m', 'benchmark.timing_audit', '--prefix', args.prefix],
+            'Timing audit'
+        )
+        timings['attempt_return'] = run_cmd(
+            [sys.executable, '-m', 'benchmark.timing_attempt_return', '--prefix', args.prefix,
+            '--seed-range', args.seed_range, '--max-steps', str(args.max_steps)],
+            'Attempted vs returned timing (S1+S6)'
+        )
+        timings['interrupting_compare'] = run_cmd(
+            [sys.executable, '-m', 'benchmark.interrupting_compare', '--prefix', args.prefix,
+            '--seed-range', args.seed_range, '--max-steps', str(args.max_steps)],
+            'Interrupting vs posthoc compare'
+        )
     stats_log = RESULTS / f'{args.prefix}_stats_log.txt'
     with stats_log.open('w', encoding='utf-8') as logf:
         for name, cmd in stats_jobs:
